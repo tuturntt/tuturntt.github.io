@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TUTUR — Prototipe Aplikasi</title>
+<style>
+:root{--p:#5B35E0;--p2:#4524B8;--lav:#EDE7FF;--bg:#F7F5FF;--ink:#1A1830;--muted:#5E5A78;--line:#ECE8F7;--green:#1D5C36;--greenbg:#DDEFE4;--amber:#7A5410;--amberbg:#FBF4E6;--red:#7A2630;--redbg:#F6E3E5;--scale:1}
+*{box-sizing:border-box}
+html{font-size:calc(16px * var(--scale))}
+body{margin:0;background:#E9E5F5;color:var(--ink);font:1rem/1.45 Lexend,Inter,system-ui,Arial,sans-serif}
+.app{max-width:440px;min-height:100vh;margin:auto;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 0 30px #24134a18}
+.screen{padding:24px 20px 28px;flex:1}
+.hidden{display:none!important}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 4px;font-weight:800}
+h2{font-size:1.25rem;margin:0 0 10px;font-weight:700}
+h3{font-size:1.1rem;margin:0 0 8px}
+p{margin:0}
+.muted{color:var(--muted)}
+.sub{font-size:.875rem;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 3px 10px #5b35e00d}
+.hero{background:var(--p);color:#fff;border-radius:26px;padding:22px;margin-top:20px}
+.hero h2{font-size:1.5rem;line-height:1.25;margin:4px 0 0}
+.hero p{color:#E4DCFF}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:0;border-radius:18px;padding:0 18px;font-weight:700;font-size:1rem;width:100%;background:var(--p);color:#fff;cursor:pointer}
+.btn.white{background:#fff;color:var(--p)}
+.btn.outline{background:#fff;border:1.5px solid #D9D3F0;color:var(--ink)}
+.btn.red{background:var(--red)}
+.btn.softred{background:var(--redbg);color:var(--red)}
+.btn.green{background:var(--green)}
+.btn+.btn{margin-top:10px}
+button{font:inherit;cursor:pointer}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:var(--ink);min-height:64px}
+.row:last-child{border-bottom:0}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--lav);color:var(--p);display:grid;place-items:center;flex-shrink:0;border:0}
+.ico svg{width:24px;height:24px}
+.grow{flex:1;min-width:0}
+.chev{color:var(--muted);font-size:1.4rem}
+.pill{font-size:.8rem;font-weight:700;border-radius:999px;padding:5px 10px;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.waiting{background:var(--amberbg);color:var(--amber)}.approved{background:var(--greenbg);color:var(--green)}.rejected{background:var(--redbg);color:var(--red)}.sync{background:var(--lav);color:var(--p)}
+.nav{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:6px 2px 10px}
+.nav button{border:0;background:none;color:#6E6A88;font-size:.8rem;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px;justify-content:center}
+.nav button svg{width:26px;height:26px}
+.nav button.active{color:var(--p);font-weight:800}
+.chips{display:flex;gap:8px;overflow:auto;padding:12px 0}
+.chips.wrap{flex-wrap:wrap}
+.chip{white-space:nowrap;border:1.5px solid #D9D3F0;background:#fff;min-height:44px;padding:0 16px;border-radius:14px;font-size:.9rem;font-weight:700;color:var(--ink)}
+.chip.active{background:var(--p);color:#fff;border-color:var(--p)}
+input,select{width:100%;min-height:50px;border:1.5px solid #D9D3F0;border-radius:14px;padding:0 14px;background:#fff;font:inherit;margin:6px 0 14px;color:var(--ink)}
+label{font-size:.9rem;font-weight:700;display:block}
+.login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 20px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.role{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:20px;background:#fff;margin:8px 0;text-align:left;width:100%;min-height:72px;color:var(--ink)}
+.role.sel{border:2px solid var(--p);background:#FBFAFF}
+.dots{display:flex;justify-content:center;gap:14px;margin:16px}
+.dots span{width:18px;height:18px;border-radius:50%;border:2px solid var(--p)}
+.dots span.on{background:var(--p)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.keys button{background:#fff;border:0;border-radius:16px;min-height:60px;font-size:1.4rem;font-weight:800;box-shadow:0 3px 8px #21134a12;color:var(--ink)}
+.keys button:empty{visibility:hidden}
+.modal{position:fixed;inset:0;background:#17132780;display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{background:#fff;border-radius:26px 26px 0 0;padding:22px 20px 26px;width:min(440px,100%);max-height:92vh;overflow:auto}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#242034;color:#fff;padding:12px 18px;border-radius:18px;z-index:9;font-size:.9rem;max-width:90%}
+.back{border:0;background:none;color:var(--p);font-weight:700;margin-bottom:14px;padding:0;min-height:44px;font-size:1rem}
+.steps{display:flex;gap:6px;align-items:center;margin:4px 0 14px}.steps span{flex:1;height:6px;border-radius:3px;background:#D9D3F0}.steps span.on{background:var(--p)}
+.yn{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.yn:last-of-type{border:0}
+.yn .grow b{display:block}
+.yn button{min-height:44px;min-width:76px;border-radius:12px;border:1.5px solid #D9D3F0;background:#fff;font-weight:700;color:var(--ink)}
+.yn button.yes.on{background:var(--greenbg);border-color:var(--green);color:var(--green)}
+.yn button.no.on{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.recbtn{width:96px;height:96px;border-radius:50%;border:6px solid var(--lav);background:var(--p);color:#fff;display:grid;place-items:center;margin:18px auto 8px}
+.recbtn.on{background:var(--red);border-color:var(--redbg)}
+.recbtn svg{width:38px;height:38px}
+.phrase{font-size:1.3rem;font-weight:700;line-height:1.35;margin:8px 0 12px}
+.warn{background:var(--amberbg);color:#5A4300;border-radius:14px;padding:12px 14px;font-size:.9rem;margin:12px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+</style></head>
+<body><div class="app">
+
+<section id="login" class="login">
+ <div class="brand"><span id="logoSlot"></span><div><div style="font-size:1.6rem;font-weight:800;letter-spacing:.08em">TUTUR</div><p class="sub">Koperasi data bahasa Uab Meto · NTT</p></div></div>
+ <h1 style="font-size:1.5rem">Masuk</h1><p class="muted">Pilih peran, lalu masukkan PIN 4 angka.</p>
+ <div id="roles"></div>
+ <div id="dots" class="dots"></div><div id="keys" class="keys"></div>
+ <p class="sub" style="text-align:center;margin-top:18px">PIN demo: Perekam 1111 · Validator 2222 · Kader 3333</p>
+</section>
+
+<section id="main" class="hidden" style="display:flex;flex-direction:column;min-height:100vh"><main id="content" class="screen"></main><nav id="nav" class="nav"></nav></section>
+</div>
+<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div><div id="toast" class="toast hidden"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const I={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
+ speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>',
+ add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M19 8v6M16 11h6"/></svg>',
+ wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+};
+const LOGO='<svg width="56" height="56" viewBox="0 0 120 120" role="img" aria-label="Logo TUTUR"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B5CF0"/><stop offset="1" stop-color="#4A27C9"/></linearGradient></defs><rect width="120" height="120" rx="30" fill="url(#lg)"/><path d="M46 28h28a20 20 0 0 1 20 20v14a20 20 0 0 1-20 20H52l-15 12V79.5A20 20 0 0 1 26 62V48a20 20 0 0 1 20-20z" fill="#fff"/><g fill="#5B35E0"><rect x="39" y="50" width="6" height="10" rx="3"/><rect x="49" y="44" width="6" height="22" rx="3"/><rect x="59" y="39" width="6" height="32" rx="3"/><rect x="69" y="44" width="6" height="22" rx="3"/><rect x="79" y="50" width="6" height="10" rx="3"/></g></svg>';
+
+/* ---------- Demo data: speakers are stored by code only, never by name ---------- */
+const DIALECTS=['Amanuban','Molo','Amanatun','Miomafo'];
+let role='Perekam',pin='',page='Beranda',filter='Semua',speakerId='',bantuCat='Jadwal',bantuDialect='Amanuban',textBig=false;
+let speakers=[
+ {id:'P-0228',dialect:'Molo',age:'60–69',indo:'Tidak bisa',consent:{publik:true,riset:true,komersial:false},witness:'Kader posyandu',active:true},
+ {id:'P-0229',dialect:'Molo',age:'70+',indo:'Sedikit',consent:{publik:true,riset:false,komersial:false},witness:'Kepala dusun',active:true},
+ {id:'P-0230',dialect:'Amanuban',age:'50–59',indo:'Tidak bisa',consent:{publik:true,riset:true,komersial:true},witness:'Kader posyandu',active:true},
+ {id:'P-0231',dialect:'Amanuban',age:'60–69',indo:'Tidak bisa',consent:{publik:true,riset:true,komersial:false},witness:'Ketua RT',active:true},
+ {id:'P-0232',dialect:'Amanatun',age:'70+',indo:'Sedikit',consent:{publik:true,riset:false,komersial:false},witness:'Kader posyandu',active:true}];
+/* Indonesian source phrases for non-clinical public services. Uab Meto audio is recorded from speakers, not written here. */
+const PHRASES={
+ 'Jadwal':['Posyandu buka hari Kamis pukul 08.00 sampai 12.00.','Pemeriksaan tekanan darah berikutnya hari Kamis.','Bapak/Ibu datang lagi bulan depan.'],
+ 'Pendaftaran':['Bawa kartu keluarga untuk mendaftar.','Silakan tunggu di sini, nama Bapak/Ibu akan dipanggil.','Tulis nama di buku pendaftaran.'],
+ 'Bantuan sosial':['Bantuan beras dibagikan di kantor desa hari Senin.','Bawa KTP saat mengambil bantuan.'],
+ 'Umum':['Selamat pagi, silakan duduk.','Mohon tunggu sebentar.','Terima kasih sudah datang.']};
+const ALL_PHRASES=Object.values(PHRASES).flat();
+let records=[
+ ['REC-1048','P-0231','Pemeriksaan tekanan darah berikutnya hari Kamis.','Menunggu sinkron','17 Des · 08.15'],
+ ['REC-1047','P-0231','Posyandu buka hari Kamis pukul 08.00 sampai 12.00.','Disetujui','17 Des · 07.42'],
+ ['REC-1046','P-0228','Silakan tunggu di sini, nama Bapak/Ibu akan dipanggil.','Ditolak: bising','16 Des · 16.20'],
+ ['REC-1045','P-0230','Bawa kartu keluarga untuk mendaftar.','Disetujui','16 Des · 14.05'],
+ ['REC-1044','P-0232','Bawa KTP saat mengambil bantuan.','Menunggu sinkron','15 Des · 10.30'],
+ ['REC-1043','P-0229','Mohon tunggu sebentar.','Ditolak: kurang jelas','15 Des · 09.10']];
+let queue=[
+ ['REC-1051','P-0232','Bantuan beras dibagikan di kantor desa hari Senin.'],
+ ['REC-1050','P-0230','Tulis nama di buku pendaftaran.'],
+ ['REC-1049','P-0229','Terima kasih sudah datang.']];
+const payouts=[['17 Des','4 rekaman tervalidasi','Diproses'],['16 Des','6 rekaman tervalidasi','Dibayar'],['15 Des','3 rekaman tervalidasi','Dibayar']];
+const IDS={'Perekam':'AGT-0018','Validator':'AGT-0042','Kader posyandu':'KDR-0007'};
+
+const sp=id=>speakers.find(s=>s.id===id)||{id,dialect:'-'};
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(window._t);window._t=setTimeout(()=>$('toast').classList.add('hidden'),2400)}
+function pill(s){const c=s==='Disetujui'||s==='Aktif'||s==='Dibayar'||s==='Ya'?'approved':s.startsWith('Ditolak')||s==='Dicabut'?'rejected':s==='Diproses'||s==='Menunggu validasi'?'waiting':'sync';const ic=c==='approved'?'✓ ':c==='rejected'?'✕ ':'';return `<span class="pill ${c}">${ic}${s}</span>`}
+function go(p){page=p;render();window.scrollTo(0,0)}
+function header(t,s=''){return `<h1>${t}</h1>${s?`<p class="muted">${s}</p>`:''}`}
+function row(icon,title,sub,attr){return `<button class="row" ${attr}><span class="ico">${I[icon]}</span><span class="grow"><b>${title}</b><br><span class="sub">${sub}</span></span><span class="chev">›</span></button>`}
+
+/* ---------- Screens ---------- */
+function home(){
+ if(role==='Perekam')return `${header('Halo, Anggota','Perekam · '+IDS[role]+' · Kab. TTS')}
+  <div class="hero"><p>Permintaan Posyandu [Nama desa]</p><h2>${Math.max(0,26-records.filter(r=>r[4].includes('Baru')).length)} frasa lagi untuk direkam</h2><button class="btn white" style="margin-top:16px" data-go="Rekam">${I.mic.replace('<svg','<svg width="22" height="22"')} Mulai rekam</button></div>
+  <h2 style="margin-top:24px">Pekerjaan lain</h2>
+  <div class="card" style="padding:4px 16px">${row('add','Tambah penutur','Catat penutur dan persetujuannya','data-act="addspeaker"')}${row('shield','Daftar penutur','Lihat atau tarik persetujuan per penutur','data-go="Penutur"')}${row('wallet','Bagi hasil saya','Rekaman tervalidasi dan pembayaran','data-go="Bagi hasil"')}</div>`;
+ if(role==='Validator')return `${header('Halo, Validator',IDS[role]+' · Dialek Molo')}
+  <div class="hero"><p>Periksa rekaman dari dialek lain</p><h2>${queue.length} rekaman menunggu diperiksa</h2><button class="btn white" style="margin-top:16px" data-go="Periksa">${I.check.replace('<svg','<svg width="22" height="22"')} Mulai periksa</button></div>`;
+ return `${header('Halo, Kader','Kader posyandu · '+IDS[role]+' · Kab. TTS')}
+  <div class="hero"><p>Frasa layanan publik dalam Uab Meto</p><h2>TUTUR Bantu</h2><button class="btn white" style="margin-top:16px" data-go="Bantu">${I.speaker.replace('<svg','<svg width="22" height="22"')} Buka TUTUR Bantu</button></div>
+  <div class="warn">Untuk keluhan, diagnosis, atau pengobatan, selalu panggil penerjemah manusia.</div>`}
+
+function recordPage(){const act=speakers.filter(s=>s.active&&s.consent.publik);const st=window.rec||{};
+ return `${header('Rekam frasa','Penutur membaca ulang kalimat dalam dialeknya')}
+ <div class="card"><label>Penutur (hanya yang sudah setuju)</label><select id="recSpeaker">${act.map(s=>`<option value="${s.id}" ${st.sp===s.id?'selected':''}>${s.id} · ${s.dialect} · ${s.age}</option>`).join('')}</select>
+ <p class="sub">Kalimat ${(st.i||0)+1} dari ${ALL_PHRASES.length}</p><p class="phrase">“${ALL_PHRASES[st.i||0]}”</p>
+ <button class="btn outline" data-act="listen">${I.speaker.replace('<svg','<svg width="22" height="22"')} Dengar kalimat (Bahasa Indonesia)</button>
+ <button class="recbtn ${st.on?'on':''}" data-act="rectoggle" aria-label="${st.on?'Berhenti':'Mulai merekam'}">${st.on?I.stop:I.mic}</button>
+ <p class="sub" style="text-align:center">${st.on?'Merekam… ketuk untuk berhenti':st.done?'Rekaman siap disimpan':'Ketuk tombol untuk merekam'}</p>
+ <div class="seg"><button class="btn outline" data-act="redo" ${st.done?'':'disabled style="opacity:.5"'}>Ulangi</button><button class="btn" data-act="save" ${st.done?'':'disabled style="opacity:.5"'}>Simpan & lanjut</button></div>
+ <p class="sub" style="margin-top:12px">Mode demo: audio tidak benar-benar direkam.</p></div>`}
+
+function history(){const filters=role==='Validator'?['Semua','Disetujui','Ditolak']:['Semua','Menunggu sinkron','Disetujui','Ditolak'];
+ const list=records.filter(r=>filter==='Semua'||(filter==='Ditolak'?r[3].startsWith('Ditolak'):r[3]===filter));
+ return `${header('Riwayat','Rekaman dan statusnya')}<div class="chips">${filters.map(f=>`<button class="chip ${filter===f?'active':''}" data-filter="${f}">${f}</button>`).join('')}</div>
+ ${list.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${r[0]}</b>${pill(r[3])}</div><p style="font-weight:700;margin:10px 0 6px">${r[2]}</p><p class="sub">${r[1]} · ${sp(r[1]).dialect} · ${r[4]}</p></div>`).join('')||'<div class="card">Belum ada rekaman dengan status ini.</div>'}`}
+
+function review(){return `${header('Periksa rekaman','Dengar, lalu setujui atau tolak')}<p style="margin:16px 0 4px;font-weight:700">${queue.length} rekaman menunggu</p>
+ ${queue.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${r[0]}</b>${pill('Menunggu validasi')}</div><h3 style="margin:12px 0 6px">${r[2]}</h3><p class="sub">${r[1]} · ${sp(r[1]).dialect}</p><button class="btn" style="margin-top:14px" data-review="${r[0]}">Periksa rekaman</button></div>`).join('')||'<div class="card">Semua rekaman sudah diperiksa.</div>'}`}
+
+function bantu(){return `${header('TUTUR Bantu','Putar frasa untuk warga')}
+ <label style="margin-top:14px">Dialek warga</label><select id="bDialect">${DIALECTS.map(d=>`<option ${d===bantuDialect?'selected':''}>${d}</option>`).join('')}</select>
+ <div class="chips wrap" style="padding-top:0">${Object.keys(PHRASES).map(c=>`<button class="chip ${c===bantuCat?'active':''}" data-cat="${c}">${c}</button>`).join('')}</div>
+ ${PHRASES[bantuCat].map(p=>`<div class="card"><p style="font-size:1.15rem;font-weight:700;line-height:1.4">${p}</p><div class="seg"><button class="btn" data-play="${p}">${I.play.replace('<svg','<svg width="20" height="20"')} Putar</button><button class="btn outline" data-slow="${p}">Lebih pelan</button></div></div>`).join('')}
+ <button class="btn outline" data-act="interpreter">${I.phone.replace('<svg','<svg width="20" height="20"')} Panggil penerjemah</button>
+ <div class="warn">Bukan untuk keluhan, diagnosis, atau pengobatan. Untuk itu, panggil penerjemah manusia.</div>`}
+
+function earnings(){return `<button class="back" data-go="Beranda">← Beranda</button>${header('Bagi hasil saya','Dihitung dari rekaman yang sudah tervalidasi')}
+ <div class="hero" style="margin-top:14px"><p>Total demo</p><h2 style="font-size:2rem">13 rekaman</h2><p>Nilai rupiah ditetapkan Rapat Anggota koperasi</p></div>
+ <h2 style="margin:22px 0 8px">Riwayat</h2>${payouts.map(p=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${p[0]}</b>${pill(p[2])}</div><p class="sub" style="margin-top:8px">${p[1]}</p></div>`).join('')}`}
+
+function speakerList(){return `<button class="back" data-go="${role==='Perekam'?'Beranda':'Akun'}">← Kembali</button>${header('Daftar penutur','Persetujuan dikelola per penutur')}
+ <button class="btn" data-act="addspeaker" style="margin:14px 0">${I.add.replace('<svg','<svg width="22" height="22"')} Tambah penutur</button>
+ ${speakers.map(s=>`<button class="card row" style="padding:12px 16px" data-speaker="${s.id}"><span class="ico">${I.user}</span><span class="grow"><b>${s.id}</b><br><span class="sub">${s.dialect} · ${s.age}</span></span>${pill(s.active?'Aktif':'Dicabut')}<span class="chev">›</span></button>`).join('')}`}
+
+function speakerDetail(){const s=sp(speakerId);const c=s.consent||{};const yn=v=>v?pill('Ya'):'<span class="pill rejected">✕ Tidak</span>';
+ return `<button class="back" data-go="Penutur">← Daftar penutur</button>${header(s.id,'Nama penutur tidak disimpan di aplikasi')}
+ <div class="card"><p class="sub">Dialek · umur · bahasa Indonesia</p><b>${s.dialect} · ${s.age} · ${s.indo}</b>
+ <p class="sub" style="margin-top:12px">Persetujuan</p>
+ <div class="yn"><span class="grow"><b>Layanan publik</b></span>${s.active?yn(c.publik):pill('Dicabut')}</div>
+ <div class="yn"><span class="grow"><b>Riset</b></span>${s.active?yn(c.riset):pill('Dicabut')}</div>
+ <div class="yn"><span class="grow"><b>Komersial</b></span>${s.active?yn(c.komersial):pill('Dicabut')}</div>
+ <p class="sub" style="margin-top:10px">Saksi: ${s.witness}</p></div>
+ <h2 style="margin-top:18px">Rekaman penutur ini</h2>${records.filter(r=>r[1]===speakerId).map(r=>`<div class="card"><b>${r[0]}</b><p style="margin:6px 0">${r[2]}</p>${pill(r[3])}</div>`).join('')||'<p class="muted">Tidak ada rekaman yang dipakai.</p>'}
+ ${s.active?'<button class="btn red" style="margin-top:12px" data-act="revoke">Tarik persetujuan penutur ini</button>':'<div class="warn">Persetujuan sudah ditarik. Rekaman penutur ini dikeluarkan dari data koperasi.</div>'}`}
+
+function account(){return `${header('Akun')}
+ <div class="card" style="display:flex;gap:12px;align-items:center"><span class="ico">${I.user}</span><div><b>Anggota TUTUR</b><p class="sub">${role} · ${IDS[role]} · Kab. TTS</p></div></div>
+ ${role==='Perekam'?`<h2 style="margin:20px 0 6px">Penutur</h2><div class="card" style="padding:4px 16px">${row('shield','Daftar penutur','Persetujuan dikelola per penutur','data-go="Penutur"')}</div>`:''}
+ <h2 style="margin:20px 0 6px">Pengaturan</h2>
+ <div class="card"><b>Ukuran teks</b><div class="seg"><button class="chip ${textBig?'':'active'}" data-text="0">Normal</button><button class="chip ${textBig?'active':''}" data-text="1">Besar</button></div>
+ <div class="yn" style="margin-top:8px"><span class="grow"><b>Sinkron hanya lewat Wi-Fi</b><span class="sub">Hemat kuota data</span></span>${pill('Aktif')}</div>
+ <div class="yn"><span class="grow"><b>Kunci aplikasi</b><span class="sub">Dengan PIN · tanpa sidik jari atau wajah</span></span></div></div>
+ <button class="btn outline" data-act="help">Bantuan</button><button class="btn outline" data-act="logout">Keluar</button>`}
+
+/* ---------- Render & navigation ---------- */
+function render(){
+ const map={'Beranda':home,'Rekam':recordPage,'Riwayat':history,'Periksa':review,'Bantu':bantu,'Bagi hasil':earnings,'Penutur':speakerList,'Detail penutur':speakerDetail,'Akun':account};
+ $('content').innerHTML=(map[page]||home)();
+ const tabs=role==='Perekam'?[['Beranda','home'],['Rekam','mic'],['Riwayat','clock'],['Akun','user']]:role==='Validator'?[['Beranda','home'],['Periksa','check'],['Riwayat','clock'],['Akun','user']]:[['Beranda','home'],['Bantu','speaker'],['Akun','user']];
+ const parent={'Bagi hasil':'Beranda','Penutur':role==='Perekam'?'Beranda':'Akun','Detail penutur':'Beranda'};
+ const cur=parent[page]||page;
+ $('nav').innerHTML=tabs.map(t=>`<button class="${cur===t[0]?'active':''}" data-go="${t[0]}">${I[t[1]]}${t[0]}</button>`).join('');
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ $('content').querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+ $('content').querySelectorAll('[data-speaker]').forEach(b=>b.onclick=()=>{speakerId=b.dataset.speaker;go('Detail penutur')});
+ $('content').querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>openReview(b.dataset.review));
+ $('content').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>action(b.dataset.act));
+ $('content').querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{bantuCat=b.dataset.cat;render()});
+ $('content').querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>toast('▶ Memutar suara penutur '+bantuDialect+' (demo)'));
+ $('content').querySelectorAll('[data-slow]').forEach(b=>b.onclick=()=>toast('▶ Diputar lebih pelan (demo)'));
+ $('content').querySelectorAll('[data-text]').forEach(b=>b.onclick=()=>{textBig=b.dataset.text==='1';document.documentElement.style.setProperty('--scale',textBig?1.15:1);render()});
+ const bd=$('bDialect');if(bd)bd.onchange=()=>{bantuDialect=bd.value};
+ const rs=$('recSpeaker');if(rs)rs.onchange=()=>{window.rec={...(window.rec||{}),sp:rs.value}};
+}
+function modal(s){$('sheet').innerHTML=s;$('modal').classList.remove('hidden')}
+function closeM(){$('modal').classList.add('hidden')}
+
+function openReview(id){const r=queue.find(x=>x[0]===id);
+ modal(`<h2>Periksa rekaman</h2><p class="sub">${r[0]} · ${r[1]} · ${sp(r[1]).dialect}</p><div class="card"><p class="phrase" style="font-size:1.15rem">${r[2]}</p><button class="btn outline" id="listen">${I.play.replace('<svg','<svg width="20" height="20"')} Putar rekaman</button></div>
+ <p style="font-weight:700;margin-bottom:10px">Apakah arti dan suaranya sudah benar?</p>
+ <button class="btn green" id="approve">✓ Setujui</button>
+ <p class="sub" style="margin:14px 0 6px">Tolak karena:</p>
+ <div class="chips wrap" style="padding:0 0 10px"><button class="chip" data-rj="bising">Bising</button><button class="chip" data-rj="kurang jelas">Kurang jelas</button><button class="chip" data-rj="salah arti">Salah arti</button></div>
+ <button class="btn outline" id="cancel">Kembali</button>`);
+ $('listen').onclick=()=>toast('▶ Memutar rekaman (demo)');$('cancel').onclick=closeM;$('approve').onclick=()=>finishReview(id,'Disetujui');
+ $('sheet').querySelectorAll('[data-rj]').forEach(b=>b.onclick=()=>finishReview(id,'Ditolak: '+b.dataset.rj))}
+function finishReview(id,status){const i=queue.findIndex(r=>r[0]===id),r=queue.splice(i,1)[0];records.unshift([...r,status,'17 Des · Baru saja']);closeM();toast('Status rekaman diperbarui');go('Periksa')}
+
+/* Add speaker: step 1 data, step 2 consent with witness */
+function addSpeaker(step,draft){
+ draft=draft||{id:'P-0'+(233+speakers.length-5),dialect:'Amanuban',age:'60–69',indo:'Tidak bisa',consent:{publik:null,riset:null,komersial:null},witness:''};
+ const ch=(k,opts)=>`<div class="chips wrap" style="padding:4px 0 12px">${opts.map(o=>`<button class="chip ${draft[k]===o?'active':''}" data-k="${k}" data-v="${o}">${o}</button>`).join('')}</div>`;
+ if(step===1){modal(`<div class="steps"><span class="on"></span><span></span></div><h2>Tambah penutur · 1/2</h2>
+  <div class="card" style="margin-top:8px"><p class="sub">Kode penutur (otomatis, nama tidak disimpan)</p><b style="font-size:1.2rem">${draft.id}</b></div>
+  <label>Dialek</label><select id="ndialect">${DIALECTS.map(d=>`<option ${d===draft.dialect?'selected':''}>${d}</option>`).join('')}</select>
+  <label>Kelompok umur</label>${ch('age',['50–59','60–69','70+','Di bawah 50'])}
+  <label>Kemampuan bahasa Indonesia</label>${ch('indo',['Tidak bisa','Sedikit','Lancar'])}
+  <button class="btn" id="next">Lanjut ke persetujuan</button><button class="btn outline" id="cancel">Batal</button>`);
+  $('sheet').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{draft[b.dataset.k]=b.dataset.v;draft.dialect=$('ndialect').value;addSpeaker(1,draft)});
+  $('next').onclick=()=>{draft.dialect=$('ndialect').value;addSpeaker(2,draft)};$('cancel').onclick=closeM;return}
+ const q=(k,t)=>`<div class="yn"><span class="grow"><b>${t}</b></span><button class="yes ${draft.consent[k]===true?'on':''}" data-c="${k}" data-v="1">✓ Ya</button><button class="no ${draft.consent[k]===false?'on':''}" data-c="${k}" data-v="0">✕ Tidak</button></div>`;
+ modal(`<div class="steps"><span class="on"></span><span class="on"></span></div><h2>Persetujuan suara · 2/2</h2>
+  <button class="btn outline" id="explain" style="margin:6px 0 12px">${I.play.replace('<svg','<svg width="20" height="20"')} Putar penjelasan dalam Uab Meto</button>
+  <p class="sub">Tanyakan satu per satu. Penutur menjawab lisan, perekam mencatat.</p>
+  <div class="card" style="padding:4px 14px">${q('publik','Dipakai untuk layanan publik')}${q('riset','Dipakai untuk riset')}${q('komersial','Dipakai untuk komersial')}</div>
+  <label>Nama saksi (wajib)</label><input id="witness" placeholder="Kader, kepala dusun, atau keluarga" value="${draft.witness}">
+  <p class="sub" style="margin-bottom:12px">Penutur boleh menarik persetujuan kapan saja.</p>
+  <button class="btn" id="save">Simpan penutur</button><button class="btn outline" id="back">Kembali</button>`);
+ $('explain').onclick=()=>toast('▶ Penjelasan diputar (demo)');
+ $('sheet').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{draft.witness=$('witness').value;draft.consent[b.dataset.c]=b.dataset.v==='1';addSpeaker(2,draft)});
+ $('back').onclick=()=>{draft.witness=$('witness').value;addSpeaker(1,draft)};
+ $('save').onclick=()=>{draft.witness=$('witness').value.trim();const c=draft.consent;
+  if(c.publik===null||c.riset===null||c.komersial===null){toast('Jawab ketiga pertanyaan persetujuan');return}
+  if(!draft.witness){toast('Nama saksi wajib diisi');return}
+  speakers.push({...draft,active:true});closeM();toast(c.publik?'Penutur disimpan · siap direkam':'Disimpan · penutur tidak setuju untuk layanan publik, tidak bisa direkam');speakerId=draft.id;go('Detail penutur')}}
+
+function action(a){
+ if(a==='logout'){$('main').classList.add('hidden');$('login').classList.remove('hidden');pin='';dots();return}
+ if(a==='addspeaker'){addSpeaker(1);return}
+ if(a==='help'){modal(`<h2>Bantuan</h2><p style="margin:10px 0">1. Tambah penutur, lalu catat persetujuan lisannya dengan saksi.</p><p style="margin:10px 0">2. Buka Rekam, putar kalimat, penutur mengucapkannya dalam Uab Meto.</p><p style="margin:10px 0">3. Rekaman diperiksa validator dari dialek lain.</p><p style="margin:10px 0 16px">Kontak: Sekretariat Koperasi TUTUR, [Nama desa], Kab. TTS.</p><button class="btn" id="cancel">Tutup</button>`);$('cancel').onclick=closeM;return}
+ if(a==='interpreter'){modal(`<h2>Panggil penerjemah</h2><p class="muted" style="margin:8px 0 16px">Penerjemah relawan dialek ${bantuDialect} yang tersedia hari ini.</p><div class="card"><b>Penerjemah 1 · ${bantuDialect}</b><p class="sub">Anggota koperasi · siaga 08.00–12.00</p></div><button class="btn" id="call">${I.phone.replace('<svg','<svg width="20" height="20"')} Telepon (demo)</button><button class="btn outline" id="cancel">Tutup</button>`);$('cancel').onclick=closeM;$('call').onclick=()=>{closeM();toast('Menghubungi penerjemah (demo)')};return}
+ if(a==='revoke'){modal(`<h2>Tarik persetujuan ${speakerId}?</h2><p class="muted" style="margin:8px 0 14px">Hanya dilakukan atas permintaan penutur sendiri. Semua rekaman ${speakerId} dikeluarkan dari data koperasi. Penutur lain tidak terdampak.</p><label>Nama saksi (wajib)</label><input id="witness" placeholder="Nama saksi"><button class="btn red" id="confirm">Tarik persetujuan</button><button class="btn outline" id="cancel">Batal</button>`);
+  $('cancel').onclick=closeM;$('confirm').onclick=()=>{const w=$('witness').value.trim();if(!w){toast('Nama saksi wajib diisi');return}
+   const s=sp(speakerId);s.active=false;records=records.filter(r=>r[1]!==speakerId);queue=queue.filter(r=>r[1]!==speakerId);closeM();toast('Persetujuan ditarik · saksi: '+w);go('Detail penutur')};return}
+ const st=window.rec=window.rec||{i:0};
+ if(a==='listen'){toast('▶ Memutar kalimat (demo)');return}
+ if(a==='rectoggle'){if(!$('recSpeaker').value){toast('Belum ada penutur yang setuju');return}st.sp=$('recSpeaker').value;if(st.on){st.on=false;st.done=true}else{st.on=true;st.done=false}render();return}
+ if(a==='redo'){st.done=false;st.on=false;render();return}
+ if(a==='save'){records.unshift(['REC-'+(1052+records.length),st.sp||$('recSpeaker').value,ALL_PHRASES[st.i],'Menunggu sinkron','17 Des · Baru saja']);st.i=(st.i+1)%ALL_PHRASES.length;st.done=false;toast('Tersimpan di ponsel · menunggu sinkron');render();return}
+}
+
+/* ---------- Login ---------- */
+$('logoSlot').innerHTML=LOGO;
+const ROLES=[['Perekam','Rekam frasa dari penutur','mic'],['Validator','Periksa rekaman dialek lain','check'],['Kader posyandu','Putar frasa untuk warga','speaker']];
+$('roles').innerHTML=ROLES.map(r=>`<button class="role ${r[0]===role?'sel':''}" data-role="${r[0]}"><span class="ico">${I[r[2]]}</span><span class="grow"><b>${r[0]}</b><br><span class="sub">${r[1]}</span></span></button>`).join('');
+$('roles').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{role=b.dataset.role;$('roles').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));pin='';dots()});
+function dots(){$('dots').innerHTML=[0,1,2,3].map(i=>`<span class="${i<pin.length?'on':''}"></span>`).join('')}
+$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>`<button data-key="${k}" aria-label="${k==='⌫'?'Hapus':k}">${k}</button>`).join('');
+$('keys').querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{const k=b.dataset.key;if(k==='⌫')pin=pin.slice(0,-1);else if(k&&pin.length<4)pin+=k;dots();
+ if(pin.length===4){const ok={'Perekam':'1111','Validator':'2222','Kader posyandu':'3333'};
+  if(pin===ok[role]){$('login').classList.add('hidden');$('main').classList.remove('hidden');page='Beranda';filter='Semua';render()}else{toast('PIN salah, coba lagi');pin='';dots()}}});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeM()});
+dots();
+</script></body></html>
